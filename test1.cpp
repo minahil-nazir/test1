@@ -1,51 +1,32 @@
 #include <iostream>
-#include <string>
 using namespace std;
-// Grandparent Class
-class Grandparent {
-protected:
- string familyName;
+// Parent 1
+class Father {
 public:
- // Parameterized Constructor
- Grandparent(string fName) {
- familyName = fName;
- }
- void showGrandparent() {
- cout << "Family Name: " << familyName << endl;
+ void show() {
+ cout << "I am the Father." << endl;
  }
 };
-// Parent Class
-class Parent : public Grandparent {
-protected:
- string parentName;
+// Parent 2
+class Mother {
 public:
- // Parameterized Constructor
- Parent(string fName, string pName): Grandparent(fName) {
- parentName = pName;
- }
- void showParent() {
- cout << "Parent Name: " << parentName << endl;
+ void show() {
+ cout << "I am the Mother." << endl;
  }
 };
-// Child Class
-class Child : public Parent {
-private:
- string childName;
+// Child Class inheriting from both Father and Mother
+class Child : public Father, public Mother {
 public:
- // Parameterized Constructor
- Child(string fName, string pName, string cName) :
-Parent(fName, pName) {
- childName = cName;
- }
- void showChild() {
- cout << "Child Name: " << childName << endl;
+ void show() {
+ cout << "I am the Child." << endl;
  }
 };
 int main() {
- Child obj("Khan", "Ahmed", "Ali");
- cout << endl;
- obj.showGrandparent();
- obj.showParent();
- obj.showChild();
+ Mother m1;
+ m1.show(); 
+ Father f1;
+ f1.Father::show();
+ Child c1;
+ c1.Child::show(); 
  return 0;
 }
