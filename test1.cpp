@@ -1,45 +1,51 @@
 #include <iostream>
+#include <string>
 using namespace std;
-
-class Student {
-private:
-    double grade;
-
+// Grandparent Class
+class Grandparent {
+protected:
+ string familyName;
 public:
-    Student(double g) { grade = g; }
-
-    void displayOldGrade() {
-        cout << "Student's old Grade: " << grade << "%" << endl;
-    }
-
-    void updateGrade() {
-        double newGrade;
-        cout << "Enter new grade: ";
-        cin >> newGrade;
-
-        // if-else condition within function
-        if (newGrade >= 0 && newGrade <= 100) {
-            grade = newGrade;
-            cout << "Grade updated successfully!" << endl;
-        } else {
-            cout << "Invalid grade! Grade remains unchanged." << endl;
-        }
-    }
-
-    void displayNewGrade() {
-        cout << "Student's new Grade: " << grade << "%" << endl;
-    }
+ // Parameterized Constructor
+ Grandparent(string fName) {
+ familyName = fName;
+ }
+ void showGrandparent() {
+ cout << "Family Name: " << familyName << endl;
+ }
 };
-
+// Parent Class
+class Parent : public Grandparent {
+protected:
+ string parentName;
+public:
+ // Parameterized Constructor
+ Parent(string fName, string pName): Grandparent(fName) {
+ parentName = pName;
+ }
+ void showParent() {
+ cout << "Parent Name: " << parentName << endl;
+ }
+};
+// Child Class
+class Child : public Parent {
+private:
+ string childName;
+public:
+ // Parameterized Constructor
+ Child(string fName, string pName, string cName) :
+Parent(fName, pName) {
+ childName = cName;
+ }
+ void showChild() {
+ cout << "Child Name: " << childName << endl;
+ }
+};
 int main() {
-    Student s1(95.5);
-    s1.displayOldGrade();
-    s1.updateGrade();
-    s1.displayNewGrade();
+ Child obj("Khan", "Ahmed", "Ali");
+ cout << endl;
+ obj.showGrandparent();
+ obj.showParent();
+ obj.showChild();
+ return 0;
 }
- 
-
-
-
-
-
