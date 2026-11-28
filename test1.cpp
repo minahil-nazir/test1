@@ -2,47 +2,61 @@
 #include <iostream>
 #include <string>
 using namespace std;
-class parent {
+
+// Class 1: Subject
+class Subject {
 public:
-    string name;
+    string subjectName;
 
     // Constructor
-    parent(string n) {
-        name = n;
+    Subject(string name) {
+        subjectName = name;
     }
 
-    // Function to teach
-    void parenting() {
-        cout << name << " is parenting." << endl;
+    // Display subject information
+    void displaySubject() {
+        cout << "Subject: " << subjectName << endl;
     }
 };
 
-// Class 2: Student
-class child {
-public:
-    string name;
+// Class 2: Teacher
+class Teacher {
+private:
+    string teacherName;
+    Subject* subject;  // Unidirectional association
 
+public:
     // Constructor
-    child(string n) {
-        name = n;
+    Teacher(string name, Subject* sub) {
+        teacherName = name;
+        subject = nullptr;
+        subject = sub;  // Assign the subject to the teacher
     }
 
-    // Association: Student interacts with Teacher
-    void growing(parent& p) {
-        cout << name << " is growing." << endl;
-        p.parenting();
+    // Display teacher information
+    void displayInfo() {
+        cout << "Teacher: " << teacherName << endl;
+
+        if (subject != nullptr) {
+            subject->displaySubject();
+        }
+        else {
+            cout << "No subject assigned." << endl;
+        }
     }
 };
 
 // Main function
 int main() {
 
+    // Create Subject object
+    Subject s("Mathematics");
 
-    parent p1("Essan");
-parent  p2("Minahil");
-    child c1("Issa");
-    c1.growing(p1);
-c1.growing(p2);
+    // Create Teacher object and assign the subject
+    Teacher t("Miss Fatima", &s);
+
+    // Display teacher and subject information
+    t.displayInfo();
+
     return 0;
 }
-
