@@ -2,22 +2,29 @@
 #include <iostream>
 #include <stdexcept>
 using namespace std;
-int main (){
-    int balance=5000;
-    int withdrawal=6000;
-    try{
-        if(withdrawal>balance){
-            throw runtime_error("Insufficient balance");
+
+int main() {
+    try {
+        int choice;
+        cout << "Enter 1 for Insufficient Balance or 2 for Invalid Amount: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            throw runtime_error("Insufficient Balance!");
         }
-        balance = balance-withdrawal;
-        cout<<"withdrawal successful"<<endl;
+
+        if (choice == 2) {
+            throw invalid_argument("Invalid Amount!");
+        }
     }
-    catch (const runtime_error& e){
-        cout<<"error: "<<e.what()<<endl;
+    catch (const runtime_error& e) {
+        cout << "ATM Error: " << e.what() << endl;
     }
-    cout <<"remaining balance: "<<balance<<endl;
+    catch (const invalid_argument& e) {
+        cout << "Input Error: " << e.what() << endl;
+    }
+
     return 0;
 }
-
 
 
