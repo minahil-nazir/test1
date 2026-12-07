@@ -1,30 +1,52 @@
-
 #include <iostream>
-#include <stdexcept>
 using namespace std;
 
+// Interface
+class IDevice {
+public:
+    virtual void turnOn() = 0;
+    virtual void turnOff() = 0;
+};
+
+// Fan class
+class Fan : public IDevice {
+public:
+    void turnOn() override {
+        cout << "Fan is rotating" << endl;
+    }
+
+    void turnOff() override {
+        cout << "Fan is stopped" << endl;
+    }
+};
+
+// Light class
+class Light : public IDevice {
+public:
+    void turnOn() override {
+        cout << "Light is glowing" << endl;
+    }
+
+    void turnOff() override {
+        cout << "Light is switched off" << endl;
+    }
+};
+
 int main() {
-    try {
-        int choice;
-        cout << "Enter 1 for Insufficient Balance or 2 for Invalid Amount: ";
-        cin >> choice;
 
-        if (choice == 1) {
-            throw runtime_error("Insufficient Balance!");
-        }
+    Fan f;
+    Light l;
 
-        if (choice == 2) {
-            throw invalid_argument("Invalid Amount!");
-        }
-    }
-    catch (const runtime_error& e) {
-        cout << "ATM Error: " << e.what() << endl;
-    }
-    catch (const invalid_argument& e) {
-        cout << "Input Error: " << e.what() << endl;
-    }
+    f.turnOn();
+    f.turnOff();
+
+    l.turnOn();
+    l.turnOff();
 
     return 0;
 }
+
+
+
 
 
