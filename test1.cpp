@@ -1,255 +1,116 @@
 
 #include <iostream>
+#include <fstream>
 #include <string>
+#include <stdexcept>
 using namespace std;
 
-// Interface (Abstract Class)
-class IBookable
-{
-public:
-    virtual double calculateFare(int distance) = 0;
-    virtual int checkAvailability() = 0;
-    virtual void displayDetails() = 0;
-
-    virtual ~IBookable() {}
-};
-
-// Bus Class
-class Bus : public IBookable
+class Student
 {
 private:
-    double farePerKm;
-    int seats;
+    string name;
+    float cgpa;
 
 public:
-    Bus()
+
+    // Constructor
+    Student(string n = "", float c = 0.0f)
     {
-        farePerKm = 20;
-        seats = 40;
+        name = n;
+        cgpa = c;
     }
 
-    double calculateFare(int distance) override
+    // Display student information
+    void display() const
     {
-        return distance * farePerKm;
+        cout << "Name: " << name << endl;
+        cout << "CGPA: " << cgpa << endl;
     }
 
-    int checkAvailability() override
+    // Save object state into file
+    void saveToFile() const
     {
-        return seats;
-    }
+        ofstream file("student.txt");
 
-    void displayDetails() override
-    {
-        cout << "\n[Bus Info]" << endl;
-        cout << "Fare per km: " << farePerKm << endl;
-        cout << "Seats Available: " << seats << endl;
-    }
-};
-
-// Taxi Class
-class Taxi : public IBookable
-{
-private:
-    double farePerKm;
-    int availableSlots;
-
-public:
-    Taxi()
-    {
-        farePerKm = 30;
-        availableSlots = 3;
-    }
-
-    void setAvailability(int slots)
-    {
-        availableSlots = slots;
-    }
-
-    double calculateFare(int distance) override
-    {
-        return distance * farePerKm;
-    }
-
-    int checkAvailability() override
-    {
-        return availableSlots;
-    }
-
-    void displayDetails() override
-    {
-        cout << "\n[Taxi Info]" << endl;
-        cout << "Fare per km: " << farePerKm << endl;
-        cout << "Available Booking Slots: "
-             << availableSlots << endl;
-    }
-};
-
-// Train Class
-class Train : public IBookable
-{
-private:
-    string classType;
-    double farePerKm;
-    int seats;
-
-public:
-    Train()
-    {
-        classType = "Economy";
-        farePerKm = 10;
-        seats = 50;
-    }
-
-    void setClassType(string type)
-    {
-        classType = type;
-
-        if (classType == "AC")
+        if (!file)
         {
-            farePerKm = 15;
+            throw runtime_error("Cannot open file for writing");
         }
-        else
+
+        file << name << endl;
+        file << cgpa << endl;
+
+        if (!file)
         {
-            classType = "Economy";
-            farePerKm = 10;
+            throw runtime_error("Error while writing file");
         }
+
+        file.close();
+
+        if (!file)
+        {
+            throw runtime_error("Error while closing file");
+        }
+
+        cout << "Student record saved!" << endl;
     }
 
-    double calculateFare(int distance) override
+    // Restore object state from file
+    void loadFromFile()
     {
-        return distance * farePerKm;
-    }
+        ifstream file("student.txt");
 
-    int checkAvailability() override
-    {
-        return seats;
-    }
+        if (!file)
+        {
+            throw runtime_error("Cannot open file for reading");
+        }
 
-    void displayDetails() override
-    {
-        cout << "\n[Train Info]" << endl;
-        cout << "Class: " << classType << endl;
-        cout << "Fare per km: " << farePerKm << endl;
-        cout << "Seats Available: " << seats << endl;
+        string savedName;
+        float savedCgpa;
+
+        if (!getline(file, savedName) || !(file >> savedCgpa))
+        {
+            throw runtime_error("Invalid student file");
+        }
+
+        // Restore values into object
+        name = savedName;
+        cgpa = savedCgpa;
+
+        cout << "Student record loaded!" << endl;
     }
 };
 
-// Main Function
 int main()
 {
-    // Creating objects
-    Bus bus;
-    Taxi taxi;
-    Train train;
-
-    // Array of IBookable pointers
-    IBookable* vehicles[3];
-
-    vehicles[0] = &bus;
-    vehicles[1] = &taxi;
-    vehicles[2] = &train;
-
-    int choice;
-    int distance;
-    char confirm;
-
-    cout << "Welcome to the Transport Booking System!"
-         << endl;
-
-    cout << "\nChoose a transport mode:" << endl;
-    cout << "1. Bus" << endl;
-    cout << "2. Taxi" << endl;
-    cout << "3. Train" << endl;
-
-    cout << "\nEnter choice: ";
-    cin >> choice;
-
-    // Checking valid transport choice
-    if (choice < 1 || choice > 3)
+    try
     {
-        cout << "Invalid choice!" << endl;
-        return 0;
+        // Create original Student object
+        Student s1("Ali", 3.65);
+
+        // Save original object's data
+        s1.saveToFile();
+
+        // Create another empty Student object
+        Student s2;
+
+        // Restore saved data into s2
+        s2.loadFromFile();
+
+        // Display restored student record
+        cout << "\nRestored Student Record:\n";
+
+        s2.display();
     }
 
-    // Selecting train class
-    if (choice == 3)
+    catch (const exception& e)
     {
-        int classChoice;
-
-        cout << "\nSelect Train Class:" << endl;
-        cout << "1. Economy" << endl;
-        cout << "2. AC" << endl;
-
-        cout << "Enter class choice: ";
-        cin >> classChoice;
-
-        if (classChoice == 1)
-        {
-            train.setClassType("Economy");
-        }
-        else if (classChoice == 2)
-        {
-            train.setClassType("AC");
-        }
-        else
-        {
-            cout << "Invalid class choice!" << endl;
-            return 0;
-        }
-    }
-
-    // Taking travel distance
-    cout << "\nEnter travel distance (in km): ";
-    cin >> distance;
-
-    if (distance <= 0)
-    {
-        cout << "Invalid distance!" << endl;
-        return 0;
-    }
-
-    // Selecting transport using base class pointer
-    IBookable* selectedVehicle = vehicles[choice - 1];
-
-    // Displaying vehicle details
-    selectedVehicle->displayDetails();
-
-    // Calculating fare
-    double totalFare =
-        selectedVehicle->calculateFare(distance);
-
-    cout << "\nTotal Fare: "
-         << totalFare << " PKR" << endl;
-
-    // Checking availability
-    int available =
-        selectedVehicle->checkAvailability();
-
-    if (available > 0)
-    {
-        cout << "Availability: Available" << endl;
-
-        cout << "\nConfirm Booking? (Y/N): ";
-        cin >> confirm;
-
-        if (confirm == 'Y' || confirm == 'y')
-        {
-            cout << "\nBooking Confirmed!" << endl;
-        }
-        else
-        {
-            cout << "\nBooking Cancelled!" << endl;
-        }
-    }
-    else
-    {
-        cout << "Availability: Not Available" << endl;
-        cout << "Sorry! No seats or slots available."
-             << endl;
+        cout << "Error: " << e.what() << endl;
     }
 
     return 0;
 }
+
 
 
 
