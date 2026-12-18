@@ -2,11 +2,11 @@
 #include<fstream>
 using namespace std;
 int main() {
+    ofstream in("marks.bin", ios::binary);
     int marks = 35;
-    ofstream out("marks.txt");
-    out << marks;
-    out.close();
-    cout << "Marks written to file successfully." << endl;
+    in.write(reinterpret_cast<const char*>(&marks), sizeof(marks));
+    in.close();
+    
     return 0;
 }
 
