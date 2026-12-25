@@ -3,77 +3,68 @@
 #include <string>
 using namespace std;
 
-class Child;  // Forward declaration
+// Component Class
+class Room {
+private:
+    string type;
 
-// Father class
-class Father {
 public:
-    string name;
-    Child* child;
-
-    Father(string n) {
-        name = n;
-        child = nullptr;
+    // Constructor
+    Room(string t) {
+        type = t;
+        cout << type << " created." << endl;
     }
 
-    void setChild(Child* c) {
-        child = c;
+    // Display Function
+    void showInfo() const {
+        cout << "Room: " << type << endl;
     }
 
-    void displayinfo();
+    // Destructor
+    ~Room() {
+        cout << type << " destroyed." << endl;
+    }
 };
 
-// Child class
-class Child {
+// Composite Class
+class House {
+private:
+    Room bedroom;
+    Room kitchen;
+
 public:
-    string name;
-    Father* father;
-
-    Child(string n) {
-        name = n;
-        father = nullptr;
+    // Constructor
+    House() : bedroom("Bedroom"), kitchen("Kitchen") {
+        cout << "House created." << endl;
     }
 
-    void setFather(Father* f) {
-        father = f;
+    // Display Function
+    void showRooms() const {
+        bedroom.showInfo();
+        kitchen.showInfo();
     }
 
-    void display();
+    // Destructor
+    ~House() {
+        cout << "House destructor executed." << endl;
+    }
 };
 
-// Function definitions after both classes
-
-void Father::displayinfo() {
-    cout << "Father's name: " << name << endl;
-
-    if (child != nullptr) {
-        cout << "Child's name: " << child->name << endl;
-    }
-}
-
-void Child::display() {
-    cout << "Child's name: " << name << endl;
-
-    if (father != nullptr) {
-        cout << "Father's name: " << father->name << endl;
-    }
-}
-
-// Main function
+// Main Function
 int main() {
 
-    Father f("Mr. Ahmed");
-    Child c("Ali");
+    {
+        // Create House object
+        House h1;
 
-    // Establish bidirectional association
-    f.setChild(&c);
-    c.setFather(&f);
+        // Display room information
+        h1.showRooms();
 
-    // Display information
-    f.displayinfo();
-    cout << endl;
+    } // House and its Rooms are destroyed here
 
-    c.display();
+    cout << "Program continues..." << endl;
 
     return 0;
 }
+
+
